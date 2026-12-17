@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Try a sponsor-matched donation for a shelter campaign.">
+  <title>PawMatch | Sponsor-matched giving</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="wrap masthead">
+  <a class="wordmark" href="./"><span class="mark" aria-hidden="true">✦</span> PawMatch</a>
+  <nav aria-label="Page"><a href="#sandbox">Try the demo</a><a href="#evidence">Model evidence</a></nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">SPONSOR-MATCHED GIVING</p>
+      <h1>Make a small gift<br>go further.</h1>
+      <p>Help shelters raise more for animals in their care. PawMatch estimates when a sponsor match could turn a visit into a donation.</p>
+      <a href="#sandbox" class="primary">Try a donation</a>
+    </div>
+    <figure class="hero-art"><img src="shelter.webp" width="900" height="600" alt="A shelter dog and tabby cat sitting together"><figcaption>Illustrative image · Demo campaigns are fictional</figcaption></figure>
+  </section>
+  <section class="lab" id="sandbox">
+    <div class="wrap">
+      <header class="section-heading"><p class="eyebrow">INTERACTIVE DEMO</p><h2>Set up a campaign and try a gift</h2><p>All payments, sponsor credits and receipts are simulated.</p></header>
+      <div class="panels">
+        <form id="campaign" class="panel">
+          <h3>Campaign inputs</h3>
+          <label>Campaign name<input name="title" maxlength="64" value="Vet care for Milo" required></label>
+          <div class="pair"><label>Urgency (0–100)<input type="number" name="urgency" min="0" max="100" value="94" required></label><label>Goal funded (%)<input type="number" name="progress" min="0" max="100" value="20" required></label></div>
+          <div class="pair"><label>Campaign type<select name="medical"><option value="1">Vet care</option><option value="0">Food, transport or shelter</option></select></label><label>Visitor type<select name="returning"><option value="1">Returning supporter</option><option value="0">First-time visitor</option></select></label></div>
+          <button class="secondary" type="submit">Evaluate campaign</button>
+        </form>
+        <section class="panel donation" aria-labelledby="donation-title">
+          <p class="eyebrow">SUPPORTER PREVIEW</p>
+          <h3 id="donation-title">Vet care for Milo</h3>
+          <progress id="funded" max="100" value="20" aria-label="Campaign progress"></progress>
+          <p id="progress-label" class="small"></p>
+          <div id="decision" class="decision" role="status">Loading the model…</div>
+          <form id="checkout"><label>Gift amount (MYR)<input name="amount" type="number" min="1" max="5000" step=".01" value="25" required></label><button id="pay" class="primary" disabled>Simulate donation</button></form>
+          <p id="pool" class="small"></p>
+          <div id="receipt" hidden role="status"></div>
+          <button id="reset" class="text-button" type="button">Reset demo session</button>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section class="wrap evidence" id="evidence">
+    <p class="eyebrow">MODEL EVIDENCE</p>
+    <h2>How the decision is made</h2>
+    <p>The model estimates donation probability with and without a match. A sponsor offer appears when the estimated increase exceeds the cutoff and the demo pool has funds.</p>
+    <p class="small">Validation uses 18,000 held-out simulated visits. Results describe the simulator and require confirmation in a randomized shelter pilot.</p>
+    <div id="metrics" class="metrics"></div>
+    <details><summary>Validation and limitations</summary><p>Random and urgency-first policies were evaluated at the same offer rate as PawMatch using randomized offer logs. Actual sponsor spend varies by policy. The simulator assumes a match can change conversion probability while leaving gift size unchanged. New visitors receive fewer offers in this model, so a pilot should measure subgroup exposure and preserve an exploration allocation.</p></details>
+  </section>
+</main>
+<footer class="wrap"><span>PawMatch</span><span>Independent hackathon prototype · No real payments</span></footer>
+</body>
+</html>

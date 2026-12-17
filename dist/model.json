@@ -1,0 +1,197 @@
+{
+  "features": [
+    "urgency",
+    "progress",
+    "returning",
+    "medical"
+  ],
+  "bias": -4.156932572291998,
+  "weights": [
+    0.1717574927530521,
+    0.5824095901274084,
+    0.9781432017642602,
+    0.3970960782049842,
+    -0.1556498786127748,
+    1.2002532221993278,
+    -0.5368976876176631,
+    0.5733789776192452,
+    0.36929247959136835
+  ],
+  "threshold": 0.05085691493632184,
+  "matchCents": 1000,
+  "validation": {
+    "source": "Synthetic randomized-offer simulator",
+    "seed": 81,
+    "training_count": 36000,
+    "calibration_count": 6000,
+    "test_count": 18000,
+    "roc_auc": 0.7113,
+    "brier": 0.04331,
+    "brier_prevalence_baseline": 0.04499,
+    "log_loss": 0.17637,
+    "calibration_pairs_predicted_observed": [
+      [
+        0.0194,
+        0.0161
+      ],
+      [
+        0.0262,
+        0.0258
+      ],
+      [
+        0.0363,
+        0.03
+      ],
+      [
+        0.0601,
+        0.0475
+      ],
+      [
+        0.1438,
+        0.1161
+      ]
+    ],
+    "policies": {
+      "No match": {
+        "offer_rate": 0.0,
+        "donor_rm_per_1000": 865.01,
+        "sponsor_rm_per_1000": 0.0,
+        "incremental_donor_rm_per_1000": 0.0,
+        "incremental_donor_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "Random offers": {
+        "offer_rate": 0.25044444444444447,
+        "donor_rm_per_1000": 1075.22,
+        "sponsor_rm_per_1000": 148.35,
+        "incremental_donor_rm_per_1000": 210.21,
+        "incremental_donor_95ci": [
+          129.15,
+          324.29
+        ]
+      },
+      "Urgency first": {
+        "offer_rate": 0.25044444444444447,
+        "donor_rm_per_1000": 1177.93,
+        "sponsor_rm_per_1000": 211.0,
+        "incremental_donor_rm_per_1000": 312.91,
+        "incremental_donor_95ci": [
+          198.67,
+          427.18
+        ]
+      },
+      "PawMatch": {
+        "offer_rate": 0.25044444444444447,
+        "donor_rm_per_1000": 1424.33,
+        "sponsor_rm_per_1000": 350.8,
+        "incremental_donor_rm_per_1000": 559.32,
+        "incremental_donor_95ci": [
+          419.66,
+          698.86
+        ]
+      }
+    },
+    "paired_donor_gain_vs_baselines_mean_low_high": {
+      "Random offers": [
+        349.11,
+        211.9,
+        471.18
+      ],
+      "Urgency first": [
+        246.4,
+        124.85,
+        373.21
+      ]
+    },
+    "groups": {
+      "New visitors": {
+        "n": 12729,
+        "deposit_rate": 0.0282,
+        "offer_rate": 0.0327,
+        "brier": 0.02729
+      },
+      "Returning visitors": {
+        "n": 5271,
+        "deposit_rate": 0.0928,
+        "offer_rate": 0.7763,
+        "brier": 0.08198
+      },
+      "Medical campaigns": {
+        "n": 8115,
+        "deposit_rate": 0.0594,
+        "offer_rate": 0.3422,
+        "brier": 0.05356
+      },
+      "Other campaigns": {
+        "n": 9885,
+        "deposit_rate": 0.037,
+        "offer_rate": 0.1751,
+        "brier": 0.03489
+      }
+    }
+  },
+  "parity": [
+    {
+      "features": [
+        0.47690959751045175,
+        0.2234631515408139,
+        1.0,
+        1.0
+      ],
+      "probabilities": [
+        0.0711185172556268,
+        0.20913018763359584
+      ]
+    },
+    {
+      "features": [
+        0.591804163130641,
+        0.3063912191251687,
+        0.0,
+        0.0
+      ],
+      "probabilities": [
+        0.020295723101134536,
+        0.029693715619278967
+      ]
+    },
+    {
+      "features": [
+        0.7054426986575856,
+        0.06922726437205884,
+        0.0,
+        0.0
+      ],
+      "probabilities": [
+        0.018066771639446776,
+        0.03417273680118762
+      ]
+    },
+    {
+      "features": [
+        0.8551690160767303,
+        0.5047405126633656,
+        0.0,
+        1.0
+      ],
+      "probabilities": [
+        0.03492546582560083,
+        0.0870720409404212
+      ]
+    },
+    {
+      "features": [
+        0.45392618415968855,
+        0.35458238115210755,
+        1.0,
+        1.0
+      ],
+      "probabilities": [
+        0.07605358711783636,
+        0.20493314417923747
+      ]
+    }
+  ]
+}
